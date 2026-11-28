@@ -1,0 +1,1305 @@
+:root {
+    --dark: #091426;
+    --dark-blue: #10213b;
+    --blue: #2457e6;
+    --cyan: #25d9d0;
+    --purple: #7856e9;
+    --white: #ffffff;
+    --light: #f3f6fc;
+    --text: #26344a;
+    --muted: #68758a;
+    --border: #e2e8f2;
+    --gradient: linear-gradient(120deg, #2457e6, #7856e9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section {
+    padding: 105px 0;
+}
+
+
+/* =========================================
+   2. NAVEGACIÓN
+========================================= */
+
+.header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(9, 20, 38, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    background: var(--gradient);
+}
+
+.logo-highlight {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #d8e1f0;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+#menu-toggle,
+.menu-icon {
+    display: none;
+}
+
+
+/* =========================================
+   3. PORTADA HERO
+========================================= */
+
+.hero {
+    min-height: 720px;
+    height: 100vh;
+    max-height: 850px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,
+        rgba(5, 15, 33, 0.96) 0%,
+        rgba(9, 25, 53, 0.82) 52%,
+        rgba(9, 25, 53, 0.25) 100%),
+        url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=90")
+        center/cover no-repeat;
+    color: white;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 75% 45%,
+        rgba(37, 217, 208, 0.12),
+        transparent 40%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 70px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid rgba(37, 217, 208, 0.5);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 78px);
+    max-width: 800px;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, #25d9d0, #83a8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-content > p {
+    max-width: 650px;
+    font-size: 17px;
+    color: #ffffffcc;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-outline {
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--blue);
+}
+
+.btn-primary:hover {
+    background: #416ff2;
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark);
+}
+
+.hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 65px;
+    color: #d6e1f0;
+    font-size: 12px;
+}
+
+.hero-info i {
+    color: var(--cyan);
+    margin-right: 7px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 6%;
+    bottom: 45px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   4. TÍTULOS DE SECCIONES
+========================================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 60px;
+}
+
+.section-tag {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--dark);
+    margin: 12px 0;
+}
+
+.section-heading > p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.light-heading h2 {
+    color: white;
+}
+
+.light-heading > p {
+    color: #b7c5db;
+}
+
+.light-heading .section-tag {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   5. INTRODUCCIÓN
+========================================= */
+
+.introduction {
+    background: white;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.intro-image {
+    position: relative;
+    height: 570px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(9,20,38,0.13);
+}
+
+.intro-image img {
+    height: 100%;
+    transition: 0.5s;
+}
+
+.intro-image:hover img {
+    transform: scale(1.05);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    background: linear-gradient(transparent, rgba(5,15,33,0.9));
+}
+
+.image-caption i {
+    color: var(--cyan);
+    margin-right: 8px;
+}
+
+.mini-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 14px;
+}
+
+.intro-text p {
+    font-size: 14px;
+    color: #59667a;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+
+/* =========================================
+   6. OBJETIVOS
+========================================= */
+
+.objectives {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(37,217,208,0.10), transparent 30%),
+        var(--dark);
+}
+
+.general-objective {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 55px;
+}
+
+.objective-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    color: var(--cyan);
+    background: rgba(37,217,208,0.12);
+}
+
+.general-objective .mini-label {
+    color: var(--cyan);
+}
+
+.general-objective h3 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.general-objective p {
+    color: #c3cfe0;
+    font-size: 14px;
+    text-align: justify;
+}
+
+.subsection-title {
+    color: white;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.objective-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.objective-card {
+    position: relative;
+    background: white;
+    border-radius: 13px;
+    padding: 32px 25px;
+    min-height: 255px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.objective-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.objective-number {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 34px;
+    font-weight: 700;
+    color: #edf1fa;
+}
+
+.objective-card > i {
+    color: var(--blue);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.objective-card h4 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--dark);
+}
+
+.objective-card p {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: left;
+}
+
+
+/* =========================================
+   7. PRESENTACIÓN DEL TEMA
+========================================= */
+
+.theme-section {
+    background: var(--light);
+}
+
+.theme-banner {
+    position: relative;
+    height: 410px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+.theme-banner img {
+    height: 100%;
+    filter: brightness(0.43);
+    transition: 0.6s;
+}
+
+.theme-banner:hover img {
+    transform: scale(1.04);
+}
+
+.theme-banner-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    max-width: 620px;
+    color: white;
+}
+
+.theme-banner-content span {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.theme-banner-content h3 {
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 15px 0;
+}
+
+.theme-banner-content p {
+    font-size: 15px;
+    color: #e0e8f4;
+}
+
+.theme-intro {
+    max-width: 950px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.theme-intro p {
+    font-size: 15px;
+    color: #5c687a;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+
+/* =========================================
+   8. TARJETAS TEMÁTICAS
+========================================= */
+
+.topic-block {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 45px;
+    align-items: center;
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(18,35,65,0.05);
+    transition: 0.3s;
+}
+
+.topic-block:hover {
+    box-shadow: 0 15px 40px rgba(18,35,65,0.11);
+    transform: translateY(-3px);
+}
+
+.topic-block.reverse .topic-image {
+    order: 2;
+}
+
+.topic-block.reverse .topic-content {
+    order: 1;
+}
+
+.topic-image {
+    height: 390px;
+    overflow: hidden;
+    border-radius: 13px;
+}
+
+.topic-image img {
+    height: 100%;
+    transition: 0.6s;
+}
+
+.topic-block:hover .topic-image img {
+    transform: scale(1.06);
+}
+
+.topic-number {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.topic-content h3 {
+    font-size: 25px;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.topic-content > p {
+    font-size: 13px;
+    color: #637086;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.topic-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #eff5ff;
+    border-left: 3px solid var(--blue);
+    padding: 17px;
+    margin-top: 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+.topic-highlight i {
+    color: var(--blue);
+    font-size: 20px;
+    margin-top: 3px;
+}
+
+.topic-highlight p {
+    font-size: 12px;
+    color: #314567;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   9. MAPA MENTAL
+========================================= */
+
+.mindmap-section {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(120,86,233,0.17), transparent 30%),
+        var(--dark);
+}
+
+.mindmap-description {
+    max-width: 800px;
+    margin: -20px auto 35px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #cbd8eb;
+}
+
+.mindmap-icon {
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    background: rgba(37,217,208,0.12);
+    font-size: 27px;
+}
+
+.mindmap-description p {
+    font-size: 14px;
+}
+
+.mindmap-image {
+    width: 100%;
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+}
+
+.mindmap-image img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.map-caption {
+    text-align: center;
+    color: #bdcbe0;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   10. CONCLUSIONES
+========================================= */
+
+.conclusions {
+    background: white;
+}
+
+.conclusion-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 55px;
+    background: var(--light);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.conclusion-intro img {
+    height: 310px;
+}
+
+.conclusion-intro div {
+    padding: 25px 35px 25px 0;
+}
+
+.conclusion-intro h3 {
+    font-size: 27px;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.conclusion-intro p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.conclusion-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.conclusion-card {
+    display: flex;
+    gap: 20px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.conclusion-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(36,87,230,0.08);
+}
+
+.conclusion-card > span {
+    color: var(--blue);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.conclusion-card h4 {
+    color: var(--dark);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.conclusion-card p {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: justify;
+}
+
+.final-message {
+    text-align: center;
+    max-width: 800px;
+    margin: 70px auto 0;
+    padding: 45px 30px;
+    background: var(--dark);
+    color: white;
+    border-radius: 17px;
+}
+
+.final-message i {
+    font-size: 35px;
+    color: var(--cyan);
+    margin-bottom: 20px;
+}
+
+.final-message h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.final-message span {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    background: #06101f;
+    color: white;
+    padding: 75px 0 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 1.2fr 0.8fr;
+    gap: 40px;
+    padding-bottom: 55px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    color: #aab8ce;
+    margin-top: 20px;
+    max-width: 300px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.footer-column h4 {
+    font-size: 15px;
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.footer-column a,
+.footer-column p {
+    font-size: 12px;
+    color: #aab8ce;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #aab8ce;
+    font-size: 12px;
+}
+
+.footer-bottom a {
+    color: var(--cyan);
+}
+
+
+/* =========================================
+   12. RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 920px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-image {
+        height: 380px;
+    }
+
+    .objective-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topic-block {
+        gap: 25px;
+    }
+
+    .topic-image {
+        height: 450px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================
+   13. RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .navbar {
+        height: 68px;
+    }
+
+    .menu-icon {
+        display: block;
+        color: white;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--dark);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 690px;
+        height: auto;
+        padding: 130px 0 65px;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-info {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 40px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .intro-image {
+        height: 300px;
+    }
+
+    .intro-text p {
+        font-size: 13px;
+    }
+
+    .general-objective {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .general-objective h3 {
+        font-size: 20px;
+    }
+
+    .objective-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .objective-card {
+        min-height: auto;
+    }
+
+    .theme-banner {
+        height: 350px;
+    }
+
+    .theme-banner-content {
+        left: 7%;
+        right: 7%;
+    }
+
+    .topic-block,
+    .topic-block.reverse {
+        grid-template-columns: 1fr;
+        padding: 17px;
+        gap: 22px;
+    }
+
+    .topic-block.reverse .topic-image,
+    .topic-block.reverse .topic-content {
+        order: initial;
+    }
+
+    .topic-image {
+        height: 270px;
+    }
+
+    .topic-content h3 {
+        font-size: 21px;
+    }
+
+    .mindmap-description {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mindmap-image {
+        padding: 8px;
+    }
+
+    .conclusion-intro {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .conclusion-intro img {
+        height: 230px;
+    }
+
+    .conclusion-intro div {
+        padding: 25px;
+    }
+
+    .conclusion-intro h3 {
+        font-size: 22px;
+    }
+
+    .conclusion-list {
+        grid-template-columns: 1fr;
+    }
+
+    .conclusion-card {
+        padding: 20px;
+    }
+
+    .final-message {
+        padding: 35px 22px;
+        margin-top: 45px;
+    }
+
+    .final-message h3 {
+        font-size: 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================
+   14. PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-outline {
+        text-align: center;
+    }
+
+    .topic-image {
+        height: 220px;
+    }
+
+    .conclusion-card {
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   CORRECCIÓN DE COLOR DE TEXTOS
+   OVI - FILOSOFÍA DE LA TECNOLOGÍA Y SOCIEDAD
+========================================= */
+
+/* Textos generales de las secciones */
+main section p,
+main section li,
+main section .description,
+main section .texto,
+main section .contenido,
+main section .card p,
+main section .card-content p,
+main section article p {
+    color: #111111 !important;
+}
+
+/* Párrafos y textos descriptivos */
+section p,
+section article,
+section .text-content,
+section .content-text {
+    color: #111111 !important;
+}
+
+/* Listas y elementos de contenido */
+main section ul li,
+main section ol li {
+    color: #111111 !important;
+}
+
+/* Tarjetas informativas */
+.card p,
+.info-card p,
+.content-card p {
+    color: #111111 !important;
+}
+
+/* Textos secundarios */
+main section small,
+main section .subtitle,
+main section .description {
+    color: #222222 !important;
+}
+
+/* Títulos de las secciones */
+main section h2,
+main section h3,
+main section h4 {
+    color: #102A43;
+}
+
+/* Mantener el texto blanco en la portada */
+.hero p,
+.hero h1,
+.hero h2 {
+    color: #ffffffcc;
+}
+
+/* Mantener el diseño del footer */
+footer p,
+footer span {
+    color: #ffffff;
+}
+
+/* Mejorar la legibilidad */
+main section p,
+main section li {
+    line-height: 1.8;
+}
+
+.hero h1 {
+    color: #ffffff !important;
+}
+
+/* Texto destacado del título */
+.hero h1 span {
+    background: linear-gradient(90deg, #25d9d0, #83a8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+}
+
+/* Descripción de la portada */
+.hero-content > p {
+    color: #ffffff !important;
+}
+
+/* Etiquetas y textos complementarios */
+.hero-label {
+    color: #25d9d0 !important;
+}
+
+.hero-info {
+    color: #d6e1f0 !important;
+}
+
+/* Mantener los botones legibles */
+.hero-buttons a {
+    color: #ffffff;
+}
+
+/* Evitar que otros estilos alteren la portada */
+.hero {
+    color: #ffffff;
+}
+
+#mapa-mental,
+#mapa-mental p,
+#mapa-mental h2,
+#mapa-mental h3,
+#mapa-mental span,
+.mapa-mental,
+.mapa-mental p,
+.mapa-mental h2,
+.mapa-mental h3,
+.mapa-mental span {
+    color: #ffffff !important;
+}
+
+/* Textos complementarios del mapa */
+#mapa-mental .description,
+#mapa-mental .subtitle,
+#mapa-mental figcaption,
+.mapa-mental .description {
+    color: #ffffff !important;
+}
+
+
+/* OBJETIVO GENERAL */
+.objectives .general-objective p {
+    color: #ffffff !important;
+}
+
+/* MAPA MENTAL */
+.mindmap-section .mindmap-description {
+    color: #ffffff !important;
+}
+
+.mindmap-section .mindmap-description p {
+    color: #ffffff !important;
+}
+
+.mindmap-section .map-caption {
+    color: #ffffff !important;
+}
+
+/* TÍTULOS DEL MAPA MENTAL */
+.mindmap-section h2,
+.mindmap-section h3 {
+    color: #ffffff !important;
+}
+
+/* ICONOS Y TEXTOS COMPLEMENTARIOS */
+.mindmap-section .mindmap-icon {
+    color: #25d9d0 !important;
+}
+
+/* CONSERVAR LOS TEXTOS DE LAS DEMÁS SECCIONES EN NEGRO */
+.intro-text p,
+.topic-content > p,
+.objective-card p,
+.conclusion-card p {
+    color: #111111 !important;
+}
+
+/* CONSERVAR LOS TEXTOS DE LA PORTADA */
+.hero-content > p {
+    color: #ffffff !important;
+}
+
+/* FOOTER */
+.footer p,
+.footer span {
+    color: #aab8ce !important;
+}
+
+.mindmap-section .mindmap-description,
+.mindmap-section .mindmap-description p,
+.mindmap-section .mindmap-description span {
+    color: #ffffff !important;
+}
+
+.mindmap-section p,
+.mindmap-section .section-subtitle,
+.mindmap-section .section-description {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
